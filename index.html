@@ -1,0 +1,62 @@
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Robust Convex Hull for Drones</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <h1>Drone Navigation: Robust Convex Hull (Graham’s Scan)</h1>
+    <p class="subtitle">JS • HTML5 Canvas • Computational Geometry</p>
+  </header>
+
+
+  <main>
+    <section class="left">
+      <canvas id="canvas" width="900" height="600" aria-label="Convex hull canvas"></canvas>
+      <div class="legend">
+        <span class="dot dot-point"></span> Points
+        <span class="dot dot-hull"></span> Hull
+        <span class="dot dot-centroid"></span> Centroid
+      </div>
+    </section>
+    <section class="right">
+      <div class="panel">
+        <h2>Controls</h2>
+        <div class="row">
+          <button id="btn-generate">Generate Random</button>
+          <input id="num-points" type="number" min="3" max="5000" value="50" aria-label="Number of random points" />
+        </div>
+        <div class="row">
+          <label>Noise σ (px)
+            <input id="noise" type="number" min="0" max="50" value="2" step="0.5" />
+          </label>
+        </div>
+        <div class="row">
+          <label>Robustness ε (tolerance)
+            <input id="epsilon" type="number" min="0" max="5" value="1e-9" step="0.000000001" />
+          </label>
+        </div>
+        <div class="row">
+          <button id="btn-compute">Compute Hull</button>
+          <button id="btn-clear" class="secondary">Clear</button>
+        </div>
+        <div class="row">
+          <label><input id="realtime" type="checkbox" checked /> Real-time update</label>
+        </div>
+      </div>
+      <div class="panel stats">
+        <h2>Stats</h2>
+        <div id="stats"></div>
+      </div>
+    </section>
+  </main>
+
+
+<script src="script.js"></script>
+</body>
+
+</html>
